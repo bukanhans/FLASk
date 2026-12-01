@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="{{ url_for('buku.index') }}">Daftar Buku</a>
+        <a href="{{ url_for('anggota.index') }}">Daftar Anggota</a>
+        <hr>
+        {% block content %}
+        {% endblock %}
+    </nav>
+
+    {% if halaman is defined %}
+    <table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Judul</th>
+        <th>Pengarang</th>
+        <th>Tahun</th>
+    </tr>
+    
+    <!-- PASTIKAN MENGGUNAKAN halaman.items DI SINI -->
+    {% for buku in halaman.items %}
+    <tr>
+        <td>{{ buku.judul }}</td>
+        <td>{{ buku.pengarang }}</td>
+        <td>{{ buku.tahun }}</td>
+    </tr>
+
+    <form method="post" action="{{ url_for('buku.hapus', id=buku.id) }}" onsubmit="return confirm('Hapus buku ini?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button>Hapus</button>
+    </form>
+    
+    {% else %}
+    <tr>
+        <td colspan="3" style="text-align: center;">Tidak ada data buku.</td>
+    </tr>
+
+    
+    {% endfor %}
+    
+</table>
+
+    <!-- Navigasi Paginasi (Prev / Next) -->
+    <div style="margin-top: 15px;">
+        {% if halaman.has_prev %}
+            <a href="{{ url_for('buku.index', page=halaman.prev_num) }}">&laquo; Sebelumnya</a>
+        {% endif %}
+
+        <span>Halaman {{ halaman.page }} dari {{ halaman.pages }}</span>
+
+        {% if halaman.has_next %}
+            <a href="{{ url_for('buku.index', page=halaman.next_num) }}">Berikutnya &raquo;</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    
+   
+    
+</body>
+</html>

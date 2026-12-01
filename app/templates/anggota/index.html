@@ -1,0 +1,30 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Daftar Anggota</h1>
+  <p><a href="{{ url_for('anggota.tambah') }}">Tambah Anggota</a></p>
+  <table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+      <th>Nama</th>
+      <th>Email</th>
+      <th>Angkatan</th>
+      <th>Aksi</th>
+    </tr>
+  {% for a in list %}
+    <tr>
+      <td>{{ a.nama }}</td>
+      <td>{{ a.email }}</td>
+      <td>{{ a.angkatan }}</td>
+      <td>
+        <form method="post" action="{{ url_for('anggota.hapus', id=a.id) }}" onsubmit="return confirm('Hapus anggota ini?')">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit">Hapus</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4">Belum ada anggota.</td></tr>
+  {% endfor %}
+  </table>
+{% endblock %}

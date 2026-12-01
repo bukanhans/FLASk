@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Input</title>
+</head>
+<body>
+    <h1>Formulir</h1>
+
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        
+        <div>
+            {{ form.judul.label }}<br>
+            {{ form.judul(size=32) }}<br>
+            
+            <!-- Error per field untuk judul -->
+            {% for e in form.judul.errors %}
+                <span style="color: red;">{{ e }}</span>
+            {% endfor %}
+        </div>
+        
+        <p>{{ form.submit() }}</p>
+    </form>
+
+</body>
+</html>

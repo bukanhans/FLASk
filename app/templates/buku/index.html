@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Daftar Buku</h1>
+  <ul>
+  {% for b in daftar %}
+    <li>{{ b.judul }} — {{ b.kategori.nama }}</li>
+  {% else %}
+    <li>Belum ada buku.</li>
+  {% endfor %}
+  </ul>
+  
+{% endblock %}
+
+
